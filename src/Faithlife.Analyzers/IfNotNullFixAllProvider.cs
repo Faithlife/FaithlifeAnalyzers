@@ -60,7 +60,7 @@ internal sealed class IfNotNullFixAllProvider : FixAllProvider
 			.ToImmutableArray();
 
 		// The fixes for individual documents can be calculated in parallel, but fixes within a document
-		// need to be calculated serially, so fixes that introduce new variable declares don't choose
+		// need to be calculated serially, so fixes that introduce new variable declarations don't choose
 		// conflicting names.
 		var updatedDocuments = await Task.WhenAll(
 			documentsWithDiagnostics
